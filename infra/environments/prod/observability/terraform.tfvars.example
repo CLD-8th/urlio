@@ -1,0 +1,3 @@
+team_number = "<team_number>"
+student_id  = "<student_id>"
+state_bucket = "<tfstate_bucket>"

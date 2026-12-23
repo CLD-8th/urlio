@@ -1,0 +1,31 @@
+# trivy config 예외 — 사유와 함께 기록
+misconfigurations:
+  - id: AWS-0132
+    paths:
+      - bootstrap/state-bucket.tf
+    statement: state 버킷은 SSE-S3(AES256)로 암호화됨. 고객 관리 KMS 키는 키 관리 비용 대비 이득이 작음
+  - id: AWS-0095
+    paths:
+      - environments/prod/hybrid/alerts.tf
+      - environments/prod/hybrid/failover.tf
+    statement: CloudWatch 알람이 암호화된 SNS 에 게시하려면 전용 KMS 키와 키 정책이 필요함. 알림 내용에 비밀값 없음
+  - id: AWS-0104
+    paths:
+      - environments/prod/hybrid/alb.tf
+    statement: ALB egress 를 VPC · 터널 대역으로 좁히는 것은 헬스체크 경로 검증 후 별도 진행
+  - id: AWS-0104
+    paths:
+      - environments/prod/hybrid/hub.tf
+    statement: WireGuard 허브는 패키지 · SSM 등 외부 통신이 필요함
+  - id: AWS-0051
+    paths:
+      - modules/elasticache-valkey/main.tf
+    statement: 전송 암호화를 켜려면 복제 그룹 교체와 앱 TLS 설정 변경이 필요함. VPC 내부 통신으로 한정
+  - id: AWS-0039
+    paths:
+      - terraform-aws-modules/eks/aws/main.tf
+    statement: 외부 모듈 설정. Secret 암호화용 KMS 키는 별도 검토
+  - id: AWS-0104
+    paths:
+      - terraform-aws-modules/eks/aws/node_groups.tf
+    statement: 외부 모듈 기본값. 노드가 ECR · AWS API 등 외부 통신이 필요함

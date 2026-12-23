@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: urlio
+spec:
+  template:
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: urlio
+      imagePullSecrets:
+        - name: ecr-pull
+      containers:
+        - name: app
+          envFrom:
+            - configMapRef:
+                name: urlio-config
+            - secretRef:
+                name: urlio-secret
+            - secretRef:
+                name: urlio-jwt
+            - secretRef:
+                name: aws-credentials
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1

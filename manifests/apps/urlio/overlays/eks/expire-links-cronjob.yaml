@@ -1,0 +1,45 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: urlio-expire-links
+spec:
+  schedule: "*/10 * * * *"
+  suspend: false
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      template:
+        spec:
+          automountServiceAccountToken: false
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 100
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: expire-links
+              image: curlimages/curl:8.12.1
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              env:
+                - name: URLIO_EXPIRE_LINKS_TOKEN
+                  valueFrom:
+                    secretKeyRef:
+                      name: urlio-expire-links-auth
+                      key: token
+              args:
+                - --fail-with-body
+                - --silent
+                - --show-error
+                - --max-time
+                - "30"
+                - --header
+                - "X-Expire-Links-Token: $(URLIO_EXPIRE_LINKS_TOKEN)"
+                - --request
+                - POST
+                - http://urlio.default.svc.cluster.local/internal/expire-links

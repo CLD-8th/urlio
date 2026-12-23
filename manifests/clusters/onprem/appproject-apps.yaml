@@ -1,0 +1,17 @@
+# 앱(urlio) 전용 프로젝트 — 가져올 저장소 · 배포할 Namespace · 리소스 종류를 제한
+# 플랫폼 구성 요소(Controller 등)는 클러스터 범위 리소스를 만들므로 default 프로젝트에 둠
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: apps
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"   # Application 보다 먼저 생성
+spec:
+  description: urlio application
+  sourceRepos:
+    - git@github.com:<github_org>/project3-team01-urlio-manifests.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: default
+  clusterResourceWhitelist: []           # 클러스터 범위 리소스는 만들 수 없음

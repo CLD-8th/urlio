@@ -1,0 +1,42 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: git@github.com:<github_org>/project3-team01-urlio-manifests.git
+    targetRevision: main
+    path: clusters/onprem
+    directory:
+      exclude: root.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  ignoreDifferences:
+    # 온프렘 모니터링 스택은 자원 문제로 가용한 클러스터에서만 수동으로 동기화를 켬
+    - group: argoproj.io
+      kind: Application
+      name: kube-prometheus-stack
+      namespace: argocd
+      jsonPointers:
+        - /spec/syncPolicy/automated/enabled
+    - group: argoproj.io
+      kind: Application
+      name: loki
+      namespace: argocd
+      jsonPointers:
+        - /spec/syncPolicy/automated/enabled
+    - group: argoproj.io
+      kind: Application
+      name: alloy
+      namespace: argocd
+      jsonPointers:
+        - /spec/syncPolicy/automated/enabled
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - RespectIgnoreDifferences=true

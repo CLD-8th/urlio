@@ -1,0 +1,8 @@
+team_number  = "<team_number>"
+student_id   = "<student_id>"
+environment  = "prod"
+region       = "ap-northeast-2"
+state_bucket = "<tfstate_bucket>"
+
+# ALB와 도메인 구성을 마친 뒤 아래 값을 주석 해제하고 실제 값으로 설정합니다.
+# hosted_zone_domain_name = "<base_domain>"

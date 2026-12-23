@@ -1,0 +1,141 @@
+2026-12-21 | Yuchan Lee | Clarify k6 requirements in README.md
+2026-12-18 | github-actions[bot] | chore: deploy urlio image d1512af7ccb75897925e4901d424c25703975ede
+2026-12-17 | github-actions[bot] | chore: deploy urlio image f8927754523aecb9dbc5a77109fc8988916ff870
+2026-12-17 | Yuchan Lee | refactor(manifests): clusters/prod→eks 대칭화 및 EKS ExternalSecret secret-store 이관
+2026-12-17 | Yuchan Lee | refactor(manifests): deployment-shutdown 병합 및 네이밍·파일명 규칙 통일
+2026-12-17 | github-actions[bot] | chore: deploy urlio image 41eb6db4cf29f0adcee106dca0ab5d974b61a1da
+2026-12-17 | github-actions[bot] | chore: deploy urlio image bd17959ad5baea7dc3096e4f564e6a8a0f2b6b94
+2026-12-17 | github-actions[bot] | chore: deploy urlio image 20a7cf9e8cb01882df124d5cf8c9897b4aee5716
+2026-12-17 | github-actions[bot] | chore: deploy urlio image 26d50b6f32a5bf2a69aea77e268debb21b451761
+2026-12-17 | github-actions[bot] | chore: deploy urlio image f283b301d46790e2c0fa7b8d6c763618aaf25839
+2026-12-17 | github-actions[bot] | chore: deploy urlio image ce416e3ce8efdf6447c27a34ff263131f9e06763
+2026-12-16 | Hoooooong36 | docs: README 작성
+2026-12-16 | github-actions[bot] | chore: deploy urlio image bf046bd7c7e81a44d846b98f6e67c6c8e0d37c4b
+2026-12-16 | github-actions[bot] | chore: deploy urlio image 51dff2fe7cdc64bef07c0e7d6fd97ff4fd2c3431
+2026-12-16 | Yuchan Lee | chore: 온프레미스 namespace 명시, 미사용 k6 스크립트 삭제 및 urlio.yaml 파일명 정리
+2026-12-15 | github-actions[bot] | chore: deploy urlio image 6ab332e884f72cacd73e2fc792a73ccb823d1907
+2026-12-15 | github-actions[bot] | chore: deploy urlio image 1f46904041aed3d03fd5aa049c3ad8349e461471
+2026-12-14 | Yuchan Lee | fix: Grafana 대시보드 RPS가 실제보다 낮게 나타나는 문제 수정
+2026-12-14 | github-actions[bot] | chore: deploy urlio image dfaa2587a296c99c1d39c8a57d102fb67d2096e2
+2026-12-11 | zero6v6 | feat(onprem): add grafana admin secret via ESO
+2026-12-11 | Yuchan Lee | feat: 측정 결과에 따라 slo 조정; 0.75/쓰기1.25 -> 읽기0.2/쓰기0.4
+2026-12-11 | zero6v6 | fix(grafana): enable ESO secret in monitoring namespace
+2026-12-11 | Yuchan Lee | feat: SLO에 맞춰 k6/prometheus rule/grafana 대시보드 수정
+2026-12-11 | Hoooooong36 | ci: kubeconform 대상에 platform/onprem 추가
+2026-12-11 | Yuchan Lee | feat: grafana admin secret eso 추가
+2026-12-11 | Hoooooong36 | ci: trivy config CRITICAL · HIGH 발견 시 차단
+2026-12-11 | Hoooooong36 | ci: trivy config 오탐 제외 · CronJob securityContext 추가
+2026-12-11 | zero6v6 | fix(grafana): reuse existing admin secret
+2026-12-11 | zero6v6 | fix(grafana): protect admin secret from Argo CD prune
+2026-12-11 | Hoooooong36 | feat(urlio): ConfigMap 을 configMapGenerator 로 전환해 설정 변경 시 자동 롤아웃
+2026-12-11 | Yuchan Lee | Revert "fix(deploy): update EKS image to manual build"
+2026-12-11 | Hoooooong36 | fix(onprem): metrics-server 가 노드에 InternalIP 로 먼저 접속하도록 변경
+2026-12-11 | Yuchan Lee | fix: 온프레미스 ALB 타겟 그룹 헬스 체크 문제 해결
+2026-12-10 | Yuchan Lee | fix: 오타 수정
+2026-12-10 | Yuchan Lee | fix: onprem 모니터링 스택 동기화 설정 root 동기화 방지
+2026-12-10 | Yuchan Lee | fix: 리소스 사용량 문제로 kube-prometheus-stack 동기화 비활성화 (삭제는 수동으로 해야함)
+2026-12-10 | Yuchan Lee | fix: Calico VXLAN 주소 추가 (<student_id> onprem master)
+2026-12-10 | Yuchan Lee | fix: 테스트용 브랜치 참조 원복
+2026-12-10 | Yuchan Lee | feat: 로그 수집(loki/alloy) 기본 비활성화; adr-23
+2026-12-10 | github-actions[bot] | chore: deploy urlio image 4d935accb98291014d324361ddf337f6dfcd9a15
+2026-12-10 | Yuchan Lee | feat(onprem): 로그 수집을 위한 alloy 구성 추가
+2026-12-10 | github-actions[bot] | chore: deploy urlio image c572bae4945e42b98f3b0464c7d15f334eb10041
+2026-12-10 | Yuchan Lee | feat: 앱 target revision 일시 변경
+2026-12-10 | Yuchan Lee | fix(onprem): 온프렘 local-path 스토리지 사용 및 용량/리텐션 반감
+2026-12-10 | zero6v6 | fix(k6): align SLO tests with confirmation flow
+2026-12-10 | Yuchan Lee | fix: onprem metrics-server --kubelet-insecure-tls 플래그 추가
+2026-12-10 | Yuchan Lee | feat(onprem): local-path provisioner 추가
+2026-12-10 | JG-127 | fix(k8s): allow on-prem worker1 Calico ingress
+2026-12-10 | Hoooooong36 | ci: 매니페스트 검사 워크플로 추가 (kustomize · kubeconform · trivy config)
+2026-12-10 | github-actions[bot] | chore: deploy urlio image 2de3b93bbbba78080ffb6d9a7626d3985ca49593
+2026-12-10 | zero6v6 | fix(deploy): update EKS image to manual build
+2026-12-09 | Yuchan Lee | fix: 명령어 인자 오타 수정
+2026-12-09 | Yuchan Lee | fix: 잘못된 인자 수정
+2026-12-09 | Yuchan Lee | fix: metrics-server 온프렘 노드 스크래핑 인증서 문제 해결
+2026-12-09 | Yuchan Lee | fix: 브랜치 배포 테스트를 위해 모니터링 스택 target revision 일시 변경
+2026-12-09 | Yuchan Lee | fix: eks용 kube-prometheus-stack 컴포넌트 비활성화 설정 제거
+2026-12-09 | Yuchan Lee | feat: onprem metrics-server 추가
+2026-12-09 | Yuchan Lee | chore: onprem kube-prometheus-stack values 파일 독립적으로 분리
+2026-12-09 | Yuchan Lee | feat: onprem urlio app hpa 추가
+2026-12-09 | Yuchan Lee | feat: Loki 추가
+2026-12-09 | zero6v6 | feat(k8s): add on-prem URLio ingress network policy
+2026-12-09 | Hoooooong36 | feat: urlio 파드 종료 전 preStop 대기 추가
+2026-12-09 | Hoooooong36 | Revert "dr: verify readiness gate with wrong redis host"
+2026-12-09 | Hoooooong36 | dr: verify readiness gate with wrong redis host
+2026-12-09 | Hoooooong36 | feat: EKS default 네임스페이스에 ALB Pod readiness gate 적용
+2026-12-03 | Yuchan Lee | feat(onprem): 온프레미스 kube-prometheus-stack 추가
+2026-12-09 | Yuchan Lee | chore: Alert 이름 수정(FileService* -> Urlio*)
+2026-12-09 | zero6v6 | fix(k8s): allow scheduling when topology spread is uneven
+2026-12-09 | Yuchan Lee | feat: 그라파나 대시보드 보강 (AI 보조⋅리뷰)
+2026-12-09 | Hoooooong36 | Revert "dr: inject wrong redis host"
+2026-12-09 | Hoooooong36 | dr: inject wrong redis host
+2026-12-09 | Yuchan Lee | feat: 그라파나 대시보드 코드로 관리
+2026-12-09 | Hoooooong36 | Revert "dr: inject wrong image tag"
+2026-12-09 | Hoooooong36 | dr: inject wrong image tag
+2026-12-09 | zero6v6 | Revert "fix(eks): remove URLio topology spread constraint"
+2026-12-08 | zero6v6 | fix(eks): remove URLio topology spread constraint
+2026-12-08 | github-actions[bot] | chore: deploy urlio image 973b2f1ef1713dd63effdd7e3d5a3bb3ef92423c
+2026-12-08 | Yuchan Lee | feat: Alloy multiline 로그 병합 파이프라인 추가
+2026-12-08 | Yuchan Lee | feat: Loki⋅Alloy 차트 및 구성 추가
+2026-12-08 | Hoooooong36 | feat: urlio Application 을 AppProject apps 로 제한
+2026-12-08 | zero6v6 | feat(network): add EKS Urlio cluster network policy
+2026-12-08 | Yuchan Lee | test: k6 slo 테스트 시나리오 추가
+2026-12-08 | zero6v6 | feat(network): add EKS Urlio ingress policy
+2026-12-08 | github-actions[bot] | chore: deploy urlio image 14aa465a1630eaea2e12250d383391cb938363b7
+2026-12-08 | zero6v6 | feat(network): add EKS Urlio ingress policy
+2026-12-08 | github-actions[bot] | chore: deploy urlio image 0167eecf91ad864aa86d1e6f28e7308922547db5
+2026-12-07 | github-actions[bot] | chore: deploy urlio image f9b35f6a60103416ff349fc37eee02ce1ab8548d
+2026-12-07 | github-actions[bot] | chore: deploy urlio image fd67463d37f5b2af90a9af8250f5235bfe97e543
+2026-12-07 | github-actions[bot] | chore: deploy urlio image a22a203568deb94d335c83159973af4d8bafd392
+2026-12-07 | github-actions[bot] | chore: deploy urlio image 4415c9cb4db237d3ecfdc15bbbfdcda23ec93a1c
+2026-12-07 | zero6v6 | fix(eks): trigger urlio rollout for AZ redistribution
+2026-12-07 | zero6v6 | feat(k8s): add PDB and topology spread policies
+2026-12-07 | Yuchan Lee | feat: 온프렘 secret (slack-webhook-alerts⋅urlio-jwt⋅urlio-secret) ESO로 관리
+2026-12-07 | Yuchan Lee | feat: 온프렘 external secrets 설치
+2026-12-07 | Hoooooong36 | feat: EKS JWT_SECRET 을 Secrets Manager 공용 시크릿에서 읽도록 변경
+2026-12-07 | JG-127 | fix: share URLIO health probes across environments
+2026-12-04 | JG-127 | fix: configure dedicated health probes for EKS
+2026-12-04 | github-actions[bot] | chore: deploy urlio image 47628a0b1872ea422e056802613401089bdd7039
+2026-12-04 | github-actions[bot] | chore: deploy urlio image 27b68ace5e929baa35b48b17ed1cc8fee5ff81b2
+2026-12-04 | github-actions[bot] | chore: deploy urlio image 216c482f5c8a9251f3266178dad20c64ed16fb5b
+2026-12-03 | github-actions[bot] | chore: deploy urlio image bb0b80abdd4a2e15b3e14468bd58dc326a7da853
+2026-12-03 | Hoooooong36 | fix: spread onprem urlio pods across workers and roll one at a time
+2026-12-03 | github-actions[bot] | chore: deploy urlio image 3e9cc1d6b020935841ddbfd51a14430e3235301d
+2026-12-03 | Yuchan Lee | feat: alertmanager->slack 알람 구성
+2026-12-03 | Hoooooong36 | fix: limit onprem DB connection pool to 3
+2026-12-02 | github-actions[bot] | chore: deploy urlio image 6ed4652187942b36e7b5325f620dff912e4f1b63
+2026-12-02 | github-actions[bot] | chore: deploy urlio image b644c8040b813047e351a53d740c49a6534074cb
+2026-12-02 | github-actions[bot] | chore: deploy urlio image 240218af6100f28eee96bc142c3dff3739484562
+2026-12-02 | JG-127 | feat: enable guest link expiration CronJob
+2026-12-02 | JG-127 | feat: wire expiration token into urlio and CronJob
+2026-12-02 | JG-127 | feat: sync expiration token from Secrets Manager
+2026-12-01 | github-actions[bot] | chore: deploy urlio image 2d307fc696e8cdcbcfb5168188eb7d51e5acf4f2
+2026-12-01 | github-actions[bot] | chore: deploy urlio image b5d0a713da50af9ed69d3fc86d314e2285b1312d
+2026-12-01 | github-actions[bot] | chore: deploy urlio image d0b02fbda280b46f9f4226364909ae89794b62af
+2026-12-01 | JG-127 | feat: add suspended guest link expiration CronJob
+2026-12-01 | github-actions[bot] | chore: deploy urlio image d2b417e7d0ed6d278fe0cc1390d7d3f472f9495e
+2026-12-01 | github-actions[bot] | chore: deploy urlio image 695c15eee7dda290697408284d0864840eb5de02
+2026-12-01 | Hoooooong36 | feat: add onprem overlay and Argo CD apps
+2026-12-01 | Hoooooong36 | fix: set DynamoDB click stats table name for urlio (#11)
+2026-12-01 | Hoooooong36 | feat: bind urlio service to Terraform ALB target group (#10)
+2026-12-01 | Hoooooong36 | chore: remove urlio ingress before switching to Terraform ALB (#9)
+2026-12-01 | github-actions[bot] | chore: deploy urlio image 4beae7217c1ba4e99626066244e5118217693fb0
+2026-12-01 | github-actions[bot] | chore: deploy urlio image 1d754daab3039b76d48ede8aa949505ac5a5b38c
+2026-12-01 | github-actions[bot] | chore: deploy urlio image 9b2a7f714fdfd7dd815c0edb56fb9f6655e9edff
+2026-12-01 | github-actions[bot] | chore: deploy urlio image 391c0eff860609ce634c08ac34048504020d24c0
+2026-12-01 | github-actions[bot] | chore: deploy urlio image e2fd26210b84bc956012e5addb81a3c7cb8f7c8b
+2026-12-01 | Hoooooong36 | fix: use team01 ACM certificate and host for urlio ingress (#8)
+2026-12-01 | Hoooooong36 | fix: inject JWT_SECRET via ESO password generator (#7)
+2026-12-01 | Hoooooong36 | fix: point urlio to prod RDS secret, DB and Redis (#6)
+2026-12-01 | github-actions[bot] | chore: deploy urlio image 9ea082c17a0c0b1bbcdb7be955f447e3104a11d1
+2026-11-30 | github-actions[bot] | chore: deploy urlio image 4938ad07556ad3b035cc5656182e74085946ae15
+2026-11-30 | Hoooooong36 | chore: set vpcId for ALB controller (#5)
+2026-11-30 | github-actions[bot] | chore: deploy urlio image fedfefe947f65b4d445295946af602d87d5524e4
+2026-11-30 | Hoooooong36 | chore: prepare manifests for GitOps (repoURL, cluster name, tags, alert webhook) (#4)
+2026-11-30 | github-actions[bot] | chore: deploy urlio image 1ea6574deb78135ad88dd6040060ea49cd737d31
+2026-11-30 | github-actions[bot] | chore: deploy urlio image 492f79248f54919c8cfca645d51ab2f2073dde00
+2026-11-30 | Hoooooong36 | chore: set ECR registry for urlio image (#3)
+2026-11-30 | github-actions[bot] | chore: bump urlio image tag to test-001
+2026-11-30 | Hoooooong36 | refactor: move image tag to base kustomization (#2)
+2026-11-25 | Hoooooong36 | chore: clean up project2 leftovers in skeleton (#1)
+2026-11-25 | Yuchan Lee | 최초 커밋 (프로젝트 2 스켈레톤)

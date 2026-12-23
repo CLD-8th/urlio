@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: loki
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://grafana-community.github.io/helm-charts
+      chart: loki
+      targetRevision: 21.6.6
+      helm:
+        releaseName: loki
+        valueFiles:
+          - $values/platform/onprem/loki-values.yaml
+    - repoURL: git@github.com:<github_org>/project3-team01-urlio-manifests.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+  syncPolicy:
+    automated:
+      enabled: false # 온프레미스 클러스터 리소스 가용량 문제로 로그 관련 리소스는 비활성화, 여유 되면 추후 활성화하여 바로 도입 가능
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

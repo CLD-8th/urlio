@@ -1,0 +1,117 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: urlio
+  namespace: default
+  labels:
+    app.kubernetes.io/name: urlio
+spec:
+  groups:
+    - name: urlio.slo
+      rules:
+        - alert: UrlioHighErrorRate
+          expr: |
+            (
+              sum(
+                rate(http_server_requests_seconds_count{
+                  namespace="default", service="urlio",
+                  uri!~"/actuator.*", status=~"5.."
+                }[2m])
+              )
+              /
+              sum(
+                rate(http_server_requests_seconds_count{
+                  namespace="default", service="urlio",
+                  uri!~"/actuator.*"
+                }[2m])
+              )
+            )
+            > 0.05
+          for: 2m
+          labels:
+            severity: critical
+            team: urlio
+            namespace: default
+          annotations:
+            summary: urlio 5xx 비율 {{ $value | humanizePercentage }}
+            description: 최근 배포와 같은 시간대의 애플리케이션 오류 로그를 확인하세요.
+
+        # 지연 SLO는 개별 HTTP 요청 p95다(설계 1-1). 클러스터마다 Prometheus가
+        # 따로 평가하고 externalLabels의 cluster가 경보에 붙는다. 5xx는 오류율에서 본다.
+        # onprem Prometheus 확인 결과 /confirm-link는 forward:/confirm.html로 인해
+        # uri="/**"로 기록되므로, 정적 자원·404와 섞이지 않게 3개 API만 읽기 SLO로 묶는다.
+        - alert: UrlioReadLatencyP95
+          expr: |
+            histogram_quantile(
+              0.95,
+              sum by (le, method, uri) (
+                rate(http_server_requests_seconds_bucket{
+                  namespace="default", service="urlio", status!~"5..",
+                  uri=~"/\\{code[^/]*\\}|/api/links/\\{code[^/]*\\}/(destination|click)"
+                }[5m])
+              )
+            )
+            > 0.2
+          for: 5m
+          labels:
+            severity: warning
+            team: urlio
+            namespace: default
+          annotations:
+            summary: urlio 읽기 p95 {{ $value | humanizeDuration }} ({{ $labels.method }} {{ $labels.uri }})
+            description: 읽기 SLO는 요청별 p95 0.2초입니다. 같은 시간대의 Valkey⋅RDS⋅DynamoDB 지연과 온프렘 WireGuard 상태를 확인하세요.
+
+        - alert: UrlioWriteLatencyP95
+          expr: |
+            histogram_quantile(
+              0.95,
+              sum by (le, method, uri) (
+                rate(http_server_requests_seconds_bucket{
+                  namespace="default", service="urlio", status!~"5..",
+                  method="POST", uri="/api/links"
+                }[5m])
+              )
+            )
+            > 0.4
+          for: 5m
+          labels:
+            severity: warning
+            team: urlio
+            namespace: default
+          annotations:
+            summary: urlio 쓰기 p95 {{ $value | humanizeDuration }} ({{ $labels.method }} {{ $labels.uri }})
+            description: 쓰기 SLO는 요청 p95 0.4초입니다. 같은 시간대의 RDS⋅HikariCP 지표와 온프렘 WireGuard 상태를 확인하세요.
+
+        - alert: UrlioTargetDown
+          expr: absent(up{namespace="default", service="urlio"} == 1)
+          for: 1m
+          labels:
+            severity: critical
+            team: urlio
+            namespace: default
+          annotations:
+            summary: urlio의 정상 Prometheus 수집 대상이 1분간 0개입니다.
+            description: Pod의 Ready 상태, Service 엔드포인트, ServiceMonitor를 확인하세요.
+
+    - name: urlio.recording
+      rules:
+        - record: urlio:error_ratio:rate5m
+          expr: |
+            (
+              sum(
+                rate(http_server_requests_seconds_count{
+                  namespace="default", service="urlio",
+                  uri!~"/actuator.*", status=~"5.."
+                }[5m])
+              )
+              or vector(0)
+            ) /
+            (
+              sum(
+                rate(http_server_requests_seconds_count{
+                  namespace="default", service="urlio",
+                  uri!~"/actuator.*"
+                }[5m])
+              )
+              > 0
+            )

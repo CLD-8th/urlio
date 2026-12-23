@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: urlio
+  namespace: argocd
+spec:
+  project: apps
+  source:
+    repoURL: git@github.com:<github_org>/project3-team01-urlio-manifests.git
+    targetRevision: main
+    path: apps/urlio/overlays/onprem
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      name: urlio
+      namespace: default
+      jsonPointers:
+        - /spec/replicas
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - RespectIgnoreDifferences=true

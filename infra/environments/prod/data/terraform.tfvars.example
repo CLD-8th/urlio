@@ -1,0 +1,8 @@
+team_number       = "<team_number>"
+student_id        = "<student_id>"
+environment       = "prod"
+state_bucket      = "<tfstate_bucket>"
+db_instance_class = "db.t4g.micro"
+db_multi_az       = false
+cache_node_type   = "cache.t4g.micro"
+cache_num_nodes   = 1

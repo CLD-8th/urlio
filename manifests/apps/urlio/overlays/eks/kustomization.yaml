@@ -1,0 +1,26 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: default
+
+resources:
+- ../../base
+- targetgroupbinding.yaml
+- networkpolicy.yaml
+- urlio-clusternetworkpolicy.yaml
+- serviceaccount.yaml
+- ../../monitoring
+- hpa.yaml
+- expire-links-cronjob.yaml
+
+configMapGenerator:
+- name: urlio-config
+  behavior: merge
+  envs:
+  - configmap-eks.env
+
+patches:
+- path: deployment.yaml
+
+
+transformers:
+- remove-cnp-namespace.yaml

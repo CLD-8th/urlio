@@ -1,0 +1,19 @@
+apiVersion: elbv2.k8s.aws/v1beta1
+kind: TargetGroupBinding
+metadata:
+  name: urlio
+  namespace: default
+spec:
+  serviceRef:
+    name: urlio
+    port: 80
+  targetGroupARN: <target_group_arn>
+  targetType: ip
+  networking:
+    ingress:
+      - from:
+          - securityGroup:
+              groupID: <sg_id>
+        ports:
+          - protocol: TCP
+            port: http

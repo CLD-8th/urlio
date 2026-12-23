@@ -1,0 +1,87 @@
+kubeEtcd:
+  enabled: true
+kubeScheduler:
+  enabled: true
+kubeControllerManager:
+  enabled: true
+kubeProxy:
+  enabled: true
+
+prometheusOperator:
+  admissionWebhooks:
+    enabled: false
+  tls:
+    enabled: false
+  resources:
+    requests:
+      cpu: 50m
+      memory: 96Mi
+
+prometheus:
+  prometheusSpec:
+    scrapeInterval: 15s
+    retention: 84h
+    externalLabels:
+      cluster: onprem
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    resources:
+      requests:
+        cpu: 100m
+        memory: 512Mi
+      limits:
+        memory: 1Gi
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          accessModes: [ReadWriteOnce]
+          storageClassName: local-path
+          resources:
+            requests:
+              storage: 5Gi
+
+alertmanager:
+  enabled: true
+  alertmanagerSpec:
+    resources:
+      requests:
+        cpu: 20m
+        memory: 64Mi
+
+grafana:
+  enabled: true
+  defaultDashboardsTimezone: Asia/Seoul
+  additionalDataSources:
+    - name: Loki
+      uid: P8E80F9AEF21F6940
+      type: loki
+      access: proxy
+      url: http://loki.monitoring.svc.cluster.local:3100
+  persistence:
+    enabled: true
+    type: pvc
+    storageClassName: local-path
+    accessModes:
+      - ReadWriteOnce
+    size: 1Gi
+
+  deploymentStrategy:
+    type: Recreate
+
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+
+kube-state-metrics:
+  resources:
+    requests:
+      cpu: 20m
+      memory: 64Mi
+
+prometheus-node-exporter:
+  resources:
+    requests:
+      cpu: 20m
+      memory: 32Mi

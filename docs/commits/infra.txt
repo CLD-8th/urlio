@@ -1,0 +1,98 @@
+2026-12-18 | Yuchan Lee | feat(hybrid): Slack 알림에 상태별 색상과 라벨 추가
+2026-12-18 | Yuchan Lee | feat(observability): 대시보드에 hybrid 알람 추가
+2026-12-18 | Yuchan Lee | feat(hybrid): 검증된 자동 failover 성공 알림 추가
+2026-12-18 | Yuchan Lee | feat(hybrid): 온프레미스 상태 및 failover 오류 알람 추가
+2026-12-17 | Yuchan Lee | refactor(infra): 미사용 파일·removed 블록 삭제, 주석 정합화 및 observability 한국어 통일
+2026-12-16 | Hoooooong36 | docs: day1 부트스트랩 문서 최신화
+2026-12-16 | Hoooooong36 | docs: README 작성
+2026-12-11 | zero6v6 | fix(iam): allow ESO to read Grafana admin secret
+2026-12-11 | Hoooooong36 | ci: infra trivy config CRITICAL · HIGH 발견 시 차단
+2026-12-11 | Hoooooong36 | ci: infra trivy config 결과 정리 (ECR 스캔 · ALB 헤더 제거, 예외 기록)
+2026-12-11 | Yuchan Lee | fix: 코드 포매팅 수정
+2026-12-11 | Yuchan Lee | feat: Grafana 어드민 secret 추가
+2026-12-11 | Yuchan Lee | refactor(ci): 흩어진 secret 참조 권한 병합
+2026-12-11 | Yuchan Lee | fix: 마스터 노드를 타겟 그룹에서 제외
+2026-12-10 | Hoooooong36 | chore(hybrid): 사용하지 않는 public_to_onprem 라우트 제거
+2026-12-10 | Hoooooong36 | ci: infra 저장소 trivy config 점검 추가 (보고 전용)
+2026-12-10 | Hoooooong36 | feat(hybrid): ALB Target 5xx 알람 추가
+2026-12-10 | Yuchan Lee | fix: gha oidc 누락 권한 추가
+2026-12-10 | Yuchan Lee | feat: admin-ec2 volume 8gb->20gb 증가
+2026-12-10 | Yuchan Lee | ci: self-hosted runner 지정
+2026-12-10 | Yuchan Lee | feat: admin-ec2 t3.micro->t3.medium 변경
+2026-12-10 | Hoooooong36 | fix: ALB 대상 그룹 헬스체크 경로를 readiness 로 변경
+2026-12-09 | Hoooooong36 | feat: 사이트 외부 확인 Lambda 와 site-down 알람 추가
+2026-12-09 | Yuchan Lee | fix: 포매팅 오류 해결
+2026-12-09 | Yuchan Lee | feat: CloudFront 패널 추가 (권한 문제로 아직 표시되지는 않음)
+2026-12-09 | Yuchan Lee | fix: 포매팅 오류 수정
+2026-12-09 | Yuchan Lee | feat(hybrid)!: 모니터링 대시보드를 별도 스택(observability)으로 분리
+2026-12-09 | Yuchan Lee | feat: 대시보드에 RDS/CloudWatch/DyanmoDB/Lambda 감시 지표 추가
+2026-12-09 | Yuchan Lee | feat: CloudWatch 대시보드를 코드로 관리
+2026-12-09 | Yuchan Lee | chore: 포드 축출용 scripts/evict-pod.sh 스크립트 추가
+2026-12-08 | Hoooooong36 | fix: EKS 대상이 모두 빠져도 eks-down 알람이 울리도록 FILL 적용
+2026-12-08 | Hoooooong36 | fix: ALB internal 전환 후 private RT 에 온프레미스 라우트 추가
+2026-12-08 | Hoooooong36 | feat: ADR-14 EKS 장애 알람 추가 및 자동 복귀 제거
+2026-12-07 | Yuchan Lee | chore: 미사용 변수/권한 삭제
+2026-12-07 | Yuchan Lee | fix: ALB 온프렘 포트 30080-30081에서 30080으로 축소
+2026-12-07 | Yuchan Lee | fix: 필요한 github oidc 권한 추가
+2026-12-07 | Yuchan Lee | feat: 앱 접근을 CloudFront로 단일화 (VPC Origin으로 ALB 연결)
+2026-12-07 | Yuchan Lee | fix: CloudFront 호스트 헤더 전달하도록 요청 정책 수정
+2026-12-07 | JG-127 | fix: block public access to all Actuator endpoints
+2026-12-07 | Yuchan Lee | fix: CI 권한 누락 수정 (앱 jwt)
+2026-12-07 | JG-127 | fix: block public access to Prometheus metrics
+2026-12-07 | Yuchan Lee | fix: admin ec2 인스턴스가 ami 변경에 의해 재생성되는 것을 방지
+2026-12-07 | Hoooooong36 | fix: CI plan 역할에 hybrid refresh 권한 추가
+2026-12-04 | Hoooooong36 | feat: 두 클러스터 공용 JWT_SECRET 을 Secrets Manager 로 관리
+2026-12-04 | Yuchan Lee | feat: 초기 대시보드 구성(예제) 추가
+2026-12-04 | Yuchan Lee | feat: CloudWatch 대시보드 추가 (대시보드 내부 구성은 수동 관리)
+2026-12-03 | Hoooooong36 | feat(prod/hybrid): register onprem node targets in tg-onprem via Terraform
+2026-12-03 | Hoooooong36 | feat(prod/hybrid): switch traffic back to EKS when failover alarm returns to OK
+2026-12-03 | Yuchan Lee | feat: 자동 트래픽 전환 실험용 구성 (최종 전환 조건 구성 아님)
+2026-12-03 | Yuchan Lee | chore: python 임시 파일 gitignore 처리
+2026-12-03 | Yuchan Lee | fix: CI 누락 권한 부여
+2026-12-03 | Yuchan Lee | CI 트리거용 빈 커밋
+2026-12-03 | Yuchan Lee | fix: SNS 주제 권한 정책 오류 수정 (sns: 내 명시적인 권한만 허용됨; * 불가)
+2026-12-03 | Yuchan Lee | chore: alb 5xx 알람 이름 output 추가
+2026-12-03 | Yuchan Lee | feat: ALB 5xx 알람 추가 (분당 5건 이상 시 알림)
+2026-12-03 | Yuchan Lee | feat: SNS -> Lambda -> Slack 알람 파이프라인 구성
+2026-12-02 | Yuchan Lee | chore: 일과 스크립트 작업 단위 섹션 구분
+2026-12-02 | Yuchan Lee | fix: ALB HTTP(80) -> HTTPS(443) 리다이렉트를 위한 네트워크 접근 허용
+2026-12-02 | Yuchan Lee | fix: 누락된 DynamoDB 게이트웨이 엔드포인트 구성 추가 (설계 불일치)
+2026-12-02 | Yuchan Lee | feat: ECR 이미지 태그 변경 불가능(IMMUTABLE)하게 설정
+2026-12-02 | Hoooooong36 | feat(prod/hybrid): return 404 for /internal/* on public ALB
+2026-12-01 | Yuchan Lee | feat(scripts): VPN 허브 EC2 노드 시작/중단 스크립트 추가
+2026-12-01 | Yuchan Lee | fix(scripts): 데이터베이스 중단 후 대기 스크립트의 지원되지 않는 waiter 수정
+2026-12-01 | Yuchan Lee | fix(shared/ci): plan 누락 권한 부여
+2026-12-01 | Yuchan Lee | feat: 내부 API(링크 만료)용 비밀 토큰 생성
+2026-12-01 | Hoooooong36 | feat(prod/hybrid): allow onprem tunnel to reach RDS and ElastiCache
+2026-12-01 | Yuchan Lee | feat: 사용자 접근 엣지 (CloudFront) 추가
+2026-12-01 | Hoooooong36 | feat(prod/hybrid): allow ALB to reach onprem NodePort via hub
+2026-12-01 | Yuchan Lee | chore: 리소스 마이그레이션 적용 후 removed/import 블록 제거
+2026-12-01 | Yuchan Lee | fix: 누락된 CI 권한 추가
+2026-12-01 | Yuchan Lee | feat: ALB 도메인(app.urlio.<base_domain>) 및 인증서 설정, acm eks->hybrid로 이동
+2026-12-01 | Yuchan Lee | feat: VPC CNI enableNetworkPolicy = "true" 설정
+2026-12-01 | Yuchan Lee | feat: 노드 그룹 최대 크기 3->5로 증가
+2026-12-01 | Hoooooong36 | feat(prod/hybrid): add ALB with onprem/EKS target groups
+2026-12-01 | Yuchan Lee | fix(hybrid): onprem->aws WireGuard 연결 문제 해결 (inbound 51820/udp acl)
+2026-12-01 | Yuchan Lee | chore: eks 클러스터 노드 그룹 복원 시 요구 개수 3으로 조정
+2026-12-01 | Yuchan Lee | fix: 허브 인스턴스의 보안 그룹 교체 시 교착 상태 수정
+2026-12-01 | Yuchan Lee | fix: CI 권한 오류 수정
+2026-12-01 | Yuchan Lee | fix: 누락 권한 부여(shared/ci 스택 apply) 후 ci 트리거
+2026-12-01 | Yuchan Lee | style: 포맷 오류 수정
+2026-12-01 | Yuchan Lee | ci: 인프라 terraform plan CI 실행 오류 수정
+2026-12-01 | Yuchan Lee | fix(prod/hybrid): 잘못된 리소스 접두사 수정
+2026-12-01 | Yuchan Lee | chore: 일과 관리용 스크립트 작성
+2026-12-01 | Yuchan Lee | feat!: edge 스택 alb 비활성 상태로 준비
+2026-12-01 | Yuchan Lee | feat: hybrid 리소스 생성
+2026-11-30 | Yuchan Lee | chore: 리소스 정리 스크립트를 위한 output 추가
+2026-11-30 | Yuchan Lee | Revert "feat: grant Urlio click stats permissions"
+2026-11-30 | JG-127 | feat: grant Urlio click stats permissions
+2026-11-30 | Yuchan Lee | fix: DynamoDB 이름 포맷을 규칙에 맞게 수정
+2026-11-30 | Yuchan Lee | chore: 스택 variable/output 설명 보완
+2026-11-30 | Yuchan Lee | feat: EKS 클러스터 프로비저닝
+2026-11-30 | Yuchan Lee | feat: 데이터(rds, elasticache, dynamodb) 리소스 프로비저닝 및 foundations 스택 통합
+2026-11-30 | Yuchan Lee | chore: 혼입된 개인 파일 삭제
+2026-11-30 | Yuchan Lee | feat: 공용 CI 리소스(ECR, OIDC 역할) 프로비저닝
+2026-11-30 | Yuchan Lee | feat: 네트워크 스택 프로비저닝
+2026-11-30 | Yuchan Lee | fix: 잘못된 팀 태그 수정 (team01 -> 31)
+2026-11-30 | Yuchan Lee | feat: S3 상태 백엔드 부트스트래핑
+2026-11-25 | Yuchan Lee | 최초 커밋 (Project 2 스켈레톤)

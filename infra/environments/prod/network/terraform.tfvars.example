@@ -1,0 +1,5 @@
+team_number = "<team_number>"
+student_id  = "<student_id>"
+environment = "<environment>"
+vpc_cidr    = "<vpc_cidr>" # 10.21N.0.0/16
+enable_nat  = true

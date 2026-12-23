@@ -1,0 +1,48 @@
+apiVersion: networking.k8s.aws/v1alpha1
+kind: ClusterNetworkPolicy
+metadata:
+  name: urlio-ingress-guard
+spec:
+  tier: Admin
+  priority: 100
+  subject:
+    pods:
+      namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: default
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: urlio
+  ingress:
+    - name: deny-other-namespaces
+      action: Deny
+      from:
+        - namespaces:
+            matchExpressions:
+              - key: kubernetes.io/metadata.name
+                operator: NotIn
+                values:
+                  - default
+                  - monitoring
+      ports:
+        - portNumber:
+            port: 8080
+            protocol: TCP
+
+    - name: deny-non-prometheus-monitoring-pods
+      action: Deny
+      from:
+        - pods:
+            namespaceSelector:
+              matchLabels:
+                kubernetes.io/metadata.name: monitoring
+            podSelector:
+              matchExpressions:
+                - key: app.kubernetes.io/name
+                  operator: NotIn
+                  values:
+                    - prometheus
+      ports:
+        - portNumber:
+            port: 8080
+            protocol: TCP

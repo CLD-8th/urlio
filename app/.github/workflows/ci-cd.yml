@@ -1,0 +1,167 @@
+# CI/CD — PR 은 테스트 · main 은 테스트 → ECR 게시 → manifests 이미지 갱신
+name: ci-cd
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  # 수동 실행 — 코드 변경 없이 이미지 취약점 재검사 (게시 · 태그 갱신 없음)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-cd-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  MANIFESTS_REPO: <github_org>/project3-team01-urlio-manifests
+  TAG_FILE: apps/urlio/base/kustomization.yaml
+
+jobs:
+  test:
+    runs-on: [self-hosted, linux, team01]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - run: chmod +x gradlew && ./gradlew test --no-daemon
+
+  scan:
+    needs: test
+    runs-on: [self-hosted, linux, team01]
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build image for scan
+        run: docker build -t urlio:scan .
+      - name: Trivy image scan (report only)
+        # 2026-03 trivy-action 태그 탈취 사고 이후 immutable 릴리스로 버전 고정
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with:
+          image-ref: urlio:scan
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          format: table
+          output: trivy-report.txt
+          exit-code: "0"
+      - name: Trivy gate (block on CRITICAL)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: urlio:scan
+          severity: CRITICAL
+          ignore-unfixed: true
+          format: table
+          exit-code: "1"
+          skip-setup-trivy: true
+      - name: Publish report to job summary
+        if: always()
+        run: |
+          {
+            echo '## Trivy image scan (CRITICAL, HIGH)'
+            echo '```'
+            cat trivy-report.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    needs: [ test, scan ]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, team01]
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ vars.AWS_ECR_PUSH_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'ap-northeast-2' }}
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2.2.0
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3.7.0
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+      - name: Build and push image
+        env:
+          ECR_REPOSITORY_URI: ${{ vars.ECR_REPOSITORY_URI }}
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          if [ -z "$ECR_REPOSITORY_URI" ]; then
+            echo "ECR_REPOSITORY_URI Actions variable is required" >&2
+            exit 1
+          fi
+          docker buildx build --platform linux/amd64,linux/arm64 --provenance=false \
+            --tag "${ECR_REPOSITORY_URI}:${IMAGE_TAG}" --push .
+
+  bump-tag:
+    needs: [test, publish]
+    if: github.event_name == 'push' && needs.publish.result == 'success'
+    runs-on: [self-hosted, linux, team01]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ env.MANIFESTS_REPO }}
+          ref: main
+          ssh-key: ${{ secrets.MANIFESTS_DEPLOY_KEY }}
+      - name: Set image repository and tag
+        env:
+          ECR_REPOSITORY_URI: ${{ vars.ECR_REPOSITORY_URI }}
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          path = Path(os.environ["TAG_FILE"])
+          image = os.environ.get("ECR_REPOSITORY_URI", "").strip()
+          tag = os.environ["IMAGE_TAG"].strip()
+          if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}", tag):
+              raise SystemExit("IMAGE_TAG contains unsupported characters")
+          if not image:
+              raise SystemExit("ECR_REPOSITORY_URI Actions variable is required")
+          text = path.read_text()
+          if not re.search(r"(?m)^\s*newName:\s*.*$", text):
+              raise SystemExit(f"newName not found in {path}")
+          if not re.search(r"(?m)^\s*newTag:\s*.*$", text):
+              raise SystemExit(f"newTag not found in {path}")
+          text = re.sub(r"(?m)^(\s*newName:)\s*.*$", rf'\1 "{image}"', text, count=1)
+          text = re.sub(r"(?m)^(\s*newTag:)\s*.*$", rf'\1 "{tag}"', text, count=1)
+          path.write_text(text)
+          print(f"Updated image to {image}:{tag}")
+          PY
+      - uses: azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e # v5.2.0
+        with:
+          version: latest
+      - name: Validate manifests
+        run: |
+          kubectl kustomize apps/urlio/overlays/eks > /dev/null
+          kubectl kustomize apps/urlio/overlays/onprem > /dev/null
+      - name: Commit and push manifests
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          if git diff --quiet; then
+            echo "Image reference already points to ${IMAGE_TAG}; no change"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$TAG_FILE"
+          git commit -m "chore: deploy urlio image ${IMAGE_TAG}" \
+                     -m "from ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}"
+          git push origin HEAD:main

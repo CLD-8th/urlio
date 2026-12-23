@@ -1,0 +1,7 @@
+team_number  = "<team_number>"
+student_id   = "<student_id>"
+state_bucket = "<tfstate_bucket>"
+
+# 최초 생성 시 노드 수 — 운영 시간 외 축소·복구는 tfvars가 아니라 CLI로 수행
+node_desired_size   = 2
+enable_ecr_endpoint = false

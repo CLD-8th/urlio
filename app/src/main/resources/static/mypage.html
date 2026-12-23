@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>내 링크 — Urlio</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header id="site-header" class="header"></header>
+
+<!-- 06 마이페이지 - 내 링크 (대시보드) · 백엔드 없이 화면만 볼 때: /mypage?demo=1 -->
+<main class="page">
+    <div class="page-head">
+        <h1>내 링크</h1>
+        <span id="link-count" class="muted"></span>
+        <span class="spacer"></span>
+        <a class="btn btn-primary" href="/">새 링크</a>
+    </div>
+
+    <p id="page-error" class="banner" role="alert" hidden></p>
+
+    <section class="panel" aria-labelledby="chart-title">
+        <div class="panel-head">
+            <h2 id="chart-title">링크별 조회 수 · <span id="period-label">최근 7일</span></h2>
+            <dl class="stats">
+                <div><dt>총 클릭</dt><dd id="stat-total">-</dd></div>
+                <div><dt>오늘</dt><dd id="stat-today">-</dd></div>
+                <div><dt>활성 링크</dt><dd id="stat-active">-</dd></div>
+            </dl>
+            <span class="spacer"></span>
+            <label class="visually-hidden" for="period">기간</label>
+            <select id="period" class="select">
+                <option value="7">최근 7일</option>
+                <option value="30">최근 30일</option>
+            </select>
+        </div>
+        <div id="chart" class="chart" role="img" aria-label="링크별 일자별 클릭 수 차트"></div>
+        <ul id="legend" class="legend"></ul>
+    </section>
+
+    <section class="panel table-panel">
+        <table class="table">
+            <thead>
+            <tr>
+                <th scope="col">단축 URL</th>
+                <th scope="col">원본 URL</th>
+                <th scope="col">생성일</th>
+                <th scope="col" class="num">클릭</th>
+                <th scope="col">만료일</th>
+                <th scope="col">상태</th>
+                <th scope="col">관리</th>
+            </tr>
+            </thead>
+            <tbody id="link-rows"></tbody>
+        </table>
+        <p id="empty" class="empty" hidden>아직 만든 링크가 없어요. <a href="/">첫 링크 만들기</a></p>
+    </section>
+</main>
+
+<script src="/auth.js"></script>
+<script src="/mypage.js" defer></script>
+</body>
+</html>

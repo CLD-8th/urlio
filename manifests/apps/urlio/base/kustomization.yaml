@@ -1,0 +1,30 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - deployment.yaml
+  - pdb.yaml
+  - service.yaml
+
+# 설정 값이 바뀌면 이름 뒤 해시가 바뀌어 Deployment 가 자동으로 롤아웃됨
+configMapGenerator:
+  - name: urlio-config
+    literals:
+      - JAVA_TOOL_OPTIONS=-XX:MaxRAMPercentage=75
+      - SERVER_SHUTDOWN=graceful
+      - SPRING_PROFILES_ACTIVE=local
+    options:
+      labels:
+        app.kubernetes.io/name: urlio
+
+labels:
+  - includeSelectors: false
+    pairs:
+      app.kubernetes.io/part-of: urlio
+      app.kubernetes.io/managed-by: kustomize
+
+# 이미지 태그 — 모든 overlay 가 이 값을 사용 · CI 가 newTag 를 수정
+images:
+  - name: urlio
+    newName: "<aws_account>.dkr.ecr.ap-northeast-2.amazonaws.com/team01/urlio"
+    newTag: "d1512af7ccb75897925e4901d424c25703975ede"

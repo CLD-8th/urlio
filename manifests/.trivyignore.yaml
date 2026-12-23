@@ -1,0 +1,6 @@
+# trivy config 예외 — 사유와 함께 기록
+misconfigurations:
+  - id: KSV-0014
+    paths:
+      - apps/urlio/base/deployment.yaml
+    statement: Spring Boot(Tomcat)가 /tmp 에 쓰기가 필요함. 읽기 전용 루트 + /tmp emptyDir 전환은 양쪽 클러스터 검증 후 별도 진행

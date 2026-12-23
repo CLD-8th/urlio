@@ -1,0 +1,32 @@
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: AlertmanagerConfig
+metadata:
+  name: urlio
+  namespace: default
+  labels:
+    app.kubernetes.io/name: urlio
+spec:
+  route:
+    receiver: slack-urlio
+    matchers:
+      - name: team
+        value: urlio
+        matchType: "="
+    groupBy:
+      - alertname
+    groupWait: 30s
+    groupInterval: 2m
+    repeatInterval: 1h
+
+  receivers:
+    - name: slack-urlio
+      slackConfigs:
+        - apiURL:
+            name: slack-webhook-alerts
+            key: url
+          sendResolved: true
+          title: "[{{ .Status | toUpper }}] {{ .CommonLabels.cluster }}: {{ .CommonLabels.alertname }} ({{ .CommonLabels.severity }})"
+          text: |-
+            {{ range .Alerts }}{{ .Annotations.summary }}
+            {{ .Annotations.description }}
+            {{ end }}

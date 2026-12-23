@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Urlio — 긴 URL을 짧고 간편하게</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<!-- 비회원 · 회원 헤더는 auth.js 가 로그인 상태에 맞게 그림 -->
+<header id="site-header" class="header"></header>
+
+<main class="main">
+    <!-- 01 홈 - 비회원 · 02 홈 - 로그인 후 -->
+    <section id="home" class="hero">
+        <h1>긴 URL을 짧고 간편하게</h1>
+        <p class="lead">링크를 붙여 넣으면 바로 공유할 수 있는 단축 URL을 만들어 드려요</p>
+        <form id="shorten-form" class="shorten-form" novalidate>
+            <input id="url-input" class="input" type="url" name="url" required
+                   placeholder="https://example.com/very/long/url/..." autocomplete="off"
+                   aria-label="원본 URL" aria-describedby="form-error">
+            <button id="shorten-button" class="btn btn-primary" type="submit">단축하기</button>
+        </form>
+        <p id="form-error" class="form-error" role="alert"></p>
+        <p id="home-hint" class="hint">비회원 링크는 7일 후 만료돼요</p>
+    </section>
+
+    <!-- 03 홈 - 생성 완료 -->
+    <section id="result" class="card" hidden aria-live="polite">
+        <h2>✅ 단축 URL이 생성됐어요</h2>
+        <div class="short-box">
+            <a id="short-url" class="short-url" href="#" target="_blank" rel="noopener"></a>
+            <button id="copy-button" class="btn btn-primary" type="button">복사</button>
+        </div>
+        <p class="original">원본: <span id="original-url"></span></p>
+        <div id="guest-warning" class="callout" role="note">
+            <span aria-hidden="true">⚠️</span>
+            <div>
+                <strong>주의! 비회원 상태로 생성된 URL은 이 페이지를 벗어나면 다시 확인할 수 없습니다.</strong>
+                <p>단축 URL을 지금 복사하거나 따로 적어 두세요. 로그인하면 마이페이지에서 언제든 다시 볼 수 있어요.</p>
+            </div>
+        </div>
+        <p id="expiry" class="expiry"></p>
+        <div class="actions">
+            <button id="new-button" class="btn btn-secondary" type="button">새 링크 만들기</button>
+            <a id="manage-link" class="btn btn-primary" href="/login?next=/mypage">로그인하고 링크 관리하기</a>
+        </div>
+    </section>
+</main>
+
+<script src="/auth.js"></script>
+<script src="/app.js" defer></script>
+</body>
+</html>

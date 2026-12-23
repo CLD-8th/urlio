@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>외부 사이트로 이동 — Urlio</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header id="site-header" class="header"></header>
+
+<!-- 외부 링크 이동 전 중간 확인 페이지 (/confirm-link?code={code}) -->
+<main class="main">
+    <section class="card confirm-card">
+        <h2>⚠️ 외부 사이트로 이동합니다</h2>
+        <div class="dest-box">
+            <span class="dest-label">이동할 주소</span>
+            <span id="dest" class="dest-url"></span>
+        </div>
+        <p class="muted">Urlio는 링크의 안전성을 보장하지 않아요. 믿을 수 있는 주소인지 확인해 주세요.</p>
+        <div class="actions actions-left">
+            <a class="btn btn-secondary" href="/">취소</a>
+            <a id="go" class="btn btn-primary" href="/">이동하기</a>
+        </div>
+    </section>
+</main>
+
+<script src="/auth.js"></script>
+<script>
+    const code = new URLSearchParams(location.search).get('code') || '';
+    const dest = document.querySelector('#dest');
+    const go = document.querySelector('#go');
+
+    let valid = false;
+
+    function isSafeUrl(value) {
+        try {
+            const url = new URL(value);
+            return ['http:', 'https:'].includes(url.protocol);
+        } catch {
+            return false;
+        }
+    }
+
+    async function loadDestination() {
+        if (!/^[A-Za-z0-9]{7}$/.test(code)) {
+            dest.textContent = '올바르지 않은 링크예요.';
+            go.setAttribute('aria-disabled', 'true');
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                `/api/links/${code}/destination`,
+                { cache: 'no-store' }
+            );
+
+            if (!response.ok) {
+                throw new Error('링크를 찾을 수 없습니다.');
+            }
+
+            const data = await response.json();
+
+            if (!isSafeUrl(data.url)) {
+                throw new Error('올바르지 않은 주소입니다.');
+            }
+
+            dest.textContent = data.url;
+            valid = true;
+        } catch (error) {
+            dest.textContent = '유효하지 않거나 만료된 링크예요.';
+            go.setAttribute('aria-disabled', 'true');
+        }
+    }
+
+    go.addEventListener('click', async (event) => {
+        event.preventDefault();
+
+        if (!valid) return;
+
+        // 요청이 진행되는 동안 추가 클릭을 차단한다.
+        valid = false;
+        go.setAttribute('aria-disabled', 'true');
+
+        try {
+            const response = await fetch(
+                `/api/links/${code}/click`,
+                {
+                    method: 'POST',
+                    cache: 'no-store'
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error('링크가 만료되었거나 사용할 수 없습니다.');
+            }
+
+            const data = await response.json();
+
+            if (!isSafeUrl(data.url)) {
+                throw new Error('올바르지 않은 주소입니다.');
+            }
+
+            window.location.assign(data.url);
+        } catch (error) {
+            dest.textContent = error.message;
+
+            // 요청 실패 시 다시 시도할 수 있도록 버튼을 복구한다.
+            valid = true;
+            go.removeAttribute('aria-disabled');
+        }
+    });
+
+    loadDestination();
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>회원가입 — Urlio</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header id="site-header" class="header"></header>
+
+<!-- 05 회원가입 -->
+<main class="main">
+    <section class="card auth-card">
+        <h1>회원가입</h1>
+        <form id="signup-form" novalidate>
+            <div class="field">
+                <label for="login-id">계정 ID</label>
+                <input id="login-id" class="input" name="loginId" autocomplete="username" required
+                       minlength="4" maxlength="20" aria-describedby="id-help">
+                <small id="id-help" class="help">영문 · 숫자 4~20자</small>
+            </div>
+            <div class="field">
+                <label for="password">비밀번호</label>
+                <input id="password" class="input" type="password" name="password" autocomplete="new-password" required
+                       minlength="8" aria-describedby="pw-help">
+                <small id="pw-help" class="help">8자 이상</small>
+            </div>
+            <div class="field">
+                <label for="password-confirm">비밀번호 확인</label>
+                <input id="password-confirm" class="input" type="password" name="passwordConfirm" autocomplete="new-password" required>
+            </div>
+            <p id="form-error" class="form-error" role="alert"></p>
+            <button id="submit-button" class="btn btn-primary btn-block" type="submit">가입하기</button>
+        </form>
+        <p class="auth-switch">이미 계정이 있나요? <a href="/login">로그인</a></p>
+    </section>
+</main>
+
+<script src="/auth.js"></script>
+<script>
+    // 백엔드 회원가입 유효성 규칙(영문·숫자 4~20자, 비밀번호 8자 이상)과 동일하게 유지
+    const ID_PATTERN = /^[A-Za-z0-9]{4,20}$/;
+    const PW_MIN = 8;
+
+    const form = document.querySelector('#signup-form');
+    const error = document.querySelector('#form-error');
+    const submit = document.querySelector('#submit-button');
+
+    if (Urlio.isLoggedIn()) location.replace('/');
+
+    function validate(loginId, password, passwordConfirm) {
+        if (!ID_PATTERN.test(loginId)) return '올바른 계정 ID 형식이 아닙니다';
+        if (password.length < PW_MIN) return '올바른 비밀번호 형식이 아닙니다';
+        if (password !== passwordConfirm) return '비밀번호가 일치하지 않습니다';
+        return '';
+    }
+
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const loginId = form.loginId.value.trim();
+        const password = form.password.value;
+        const passwordConfirm = form.passwordConfirm.value;
+
+        const message = validate(loginId, password, passwordConfirm);
+        if (message) {
+            error.textContent = message;
+            return;
+        }
+
+        error.textContent = '';
+        submit.disabled = true;
+        try {
+            await Urlio.api('/api/users', {
+                method: 'POST', body: { loginId, password, passwordConfirm }, auth: false,
+            });
+            location.href = '/login?joined=1';
+        } catch (e) {
+            error.textContent = e.status === 409 ? '이미 사용 중인 계정 ID입니다' : e.message;
+        } finally {
+            submit.disabled = false;
+        }
+    });
+</script>
+</body>
+</html>

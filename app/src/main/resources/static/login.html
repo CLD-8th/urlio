@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>로그인 — Urlio</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header id="site-header" class="header"></header>
+
+<!-- 04 로그인 -->
+<main class="main">
+    <section class="card auth-card">
+        <h1>로그인</h1>
+        <p id="notice" class="notice" hidden></p>
+        <form id="login-form" novalidate>
+            <div class="field">
+                <label for="login-id">계정 ID</label>
+                <input id="login-id" class="input" name="loginId" autocomplete="username" required>
+            </div>
+            <div class="field">
+                <label for="password">비밀번호</label>
+                <input id="password" class="input" type="password" name="password" autocomplete="current-password" required>
+            </div>
+            <p id="form-error" class="form-error" role="alert"></p>
+            <button id="submit-button" class="btn btn-primary btn-block" type="submit">로그인</button>
+        </form>
+        <p class="auth-switch">계정이 없나요? <a href="/signup">회원가입</a></p>
+    </section>
+</main>
+
+<script src="/auth.js"></script>
+<script>
+    const form = document.querySelector('#login-form');
+    const error = document.querySelector('#form-error');
+    const submit = document.querySelector('#submit-button');
+
+    if (new URLSearchParams(location.search).has('joined')) {
+        const notice = document.querySelector('#notice');
+        notice.textContent = '가입이 완료됐어요. 로그인해 주세요.';
+        notice.hidden = false;
+    }
+    if (Urlio.isLoggedIn()) location.replace(Urlio.nextPath('/'));
+
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const loginId = form.loginId.value.trim();
+        const password = form.password.value;
+        if (!loginId || !password) {
+            error.textContent = '계정 ID와 비밀번호를 입력해 주세요';
+            return;
+        }
+
+        error.textContent = '';
+        submit.disabled = true;
+        try {
+            const data = await Urlio.api('/api/users/login', {
+                method: 'POST', body: { loginId, password }, auth: false,
+            });
+            Urlio.saveSession({ ...data, loginId: data?.loginId || loginId });
+            location.href = Urlio.nextPath('/');
+        } catch (e) {
+            // 401 — 계정 ID 혹은 비밀번호가 올바르지 않음 (어느 쪽이 틀렸는지 알려주지 않음)
+            error.textContent = e.status === 401 ? '계정 ID 혹은 비밀번호가 올바르지 않습니다' : e.message;
+            form.password.value = '';
+        } finally {
+            submit.disabled = false;
+        }
+    });
+</script>
+</body>
+</html>

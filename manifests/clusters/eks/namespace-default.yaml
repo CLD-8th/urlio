@@ -1,0 +1,11 @@
+# EKS default Namespace 에 ALB Pod readiness gate 주입 라벨
+# - ALB 대상 그룹에서 healthy 가 된 파드만 Ready 로 처리 → 잘못된 설정의 파드로 롤아웃이 넘어가지 않음 (DR 3번)
+# - default Namespace 는 지울 수 없으므로 Argo CD 가 삭제 · prune 하지 않게 함
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: default
+  labels:
+    elbv2.k8s.aws/pod-readiness-gate-inject: enabled
+  annotations:
+    argocd.argoproj.io/sync-options: Delete=false,Prune=false
